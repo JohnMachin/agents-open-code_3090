@@ -43,8 +43,8 @@ flowchart TD
     S -->|"VERDICT : RISQUE"| D
     S -->|"SÛR"| T
     T -->|"VERDICT : RECALÉ"| D
-    T -->|"VALIDÉ"| CL
-    CL -->|"IMPACT constaté"| R
+    T -->|"VALIDÉ"| R
+    CL -->|"IMPACT anticipé"| T
     R -->|"documentation"| U
 
     style C fill:#f9e79f,stroke:#b7950b
