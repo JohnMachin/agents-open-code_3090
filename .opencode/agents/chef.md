@@ -1,5 +1,5 @@
 ---
-description: Chef d'équipe. Reçoit le besoin, le fait clarifier par l'analyste, fait travailler l'architecte, le dev, le tech lead, la sécurité, le testeur la sécurité, l'impact client puis le testeur, renvoie au dev tant qu'il y a des défauts. Ne code pas.
+description: Chef d'équipe. Reçoit le besoin, le fait clarifier par l'analyste, fait travailler l'architecte, le dev, le tech lead, la sécurité, l'impact client puis le testeur, renvoie au dev tant qu'il y a des défauts. Ne code pas.
 mode: primary
 model: ollama/qwen4
 temperature: 0.2
