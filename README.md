@@ -66,11 +66,11 @@ L'analyste peut faire revenir la main à l'utilisateur (`ATTENTE : QUESTIONS`, 2
 
 ## Utiliser
 ```
-/equipe Une app qui regarde ce qu'il y a dans mon frigo (photo) et propose 3 recettes de moins de 30 minutes
+/equipe Un micro-service d'export PDF : reçoit du JSON, rend un rapport A4 paginé, avec tests automatisés
 ```
 ou choisis l'agent `chef` avec `/agents` et décris ton besoin.
 
-Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → client → testeur → rédacteur. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE` ou un `RECALÉ` renvoie au dev, 3 allers-retours maximum : au-delà, c'est à toi de trancher.
+Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → client → testeur → rédacteur, tous sur `ollama/qwen4`. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE`, un `RISQUE` ou un `RECALÉ` renvoie au dev : 3 allers-retours maximum tous motifs confondus, au-delà c'est à toi de trancher. Un `IMPACT : MAJEUR` arrête le chef : il te présente l'impact et la communication proposée, et c'est à toi de décider de continuer. Quand tout est validé, le rédacteur écrit le `README.md` du projet et la communication client est prête à envoyer depuis `equipe/IMPACT.md`.
 
 ## Ce qui est écrit dans `equipe/`
 - `BESOIN.md` : le besoin clarifié et les questions de l'analyste.
