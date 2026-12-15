@@ -12,7 +12,8 @@ Un chef d'équipe et quatre rôles. Un rôle = un fichier Markdown : sa consigne
 | Sécurité | `.opencode/agents/securite.md` | `equipe/SECURITE.md` | SÛR / RISQUE | `ollama/qwen4` |
 | Client | `.opencode/agents/client.md` | `equipe/IMPACT.md` | MAJEUR / MINEUR / AUCUN | `ollama/qwen4` |
 | Testeur | `.opencode/agents/testeur.md` | `equipe/TESTS.md` | VALIDÉ / RECALÉ | `ollama/qwen4` |
-| Rédacteur | `.opencode/agents/redacteur.md` | `README.md` | — | `ollama/qwen4` |
+| Rédacteur | `.opencode/agents/redacteur.md` | `README.md` + `CHANGELOG.md` | — | `ollama/qwen4` |
+| Diagnostic | `.opencode/agents/diagnostic.md` | `equipe/DIAGNOSTIC.md` | URGENT / CORRECTIF / AMÉLIORATION | `ollama/qwen4` |
 
 Règle d'or : **un seul membre a le droit de modifier le code, le dev.** Les autres regardent, critiquent et écrivent leur avis dans `equipe/`.
 
@@ -72,6 +73,8 @@ ou choisis l'agent `chef` avec `/agents` et décris ton besoin.
 
 Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → client → testeur → rédacteur, tous sur `ollama/qwen4`. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE`, un `RISQUE` ou un `RECALÉ` renvoie au dev : 3 allers-retours maximum tous motifs confondus, au-delà c'est à toi de trancher. Un `IMPACT : MAJEUR` arrête le chef : il te présente l'impact et la communication proposée, et c'est à toi de décider de continuer. Quand tout est validé, le rédacteur écrit le `README.md` du projet et la communication client est prête à envoyer depuis `equipe/IMPACT.md`.
 
+Après la mise en production : `/incident <symptôme>` déclenche le mode maintenance, décrit dans la section [Maintenance en production](#maintenance-en-production).
+
 ## Ce qui est écrit dans `equipe/`
 - `BESOIN.md` : le besoin clarifié et les questions de l'analyste.
 - `PLAN.md` : le plan en étapes (architecte).
@@ -79,6 +82,7 @@ Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → s
 - `TESTS.md` : les essais du testeur et ce qu'il reste à vérifier par un humain.
 - `SECURITE.md` : l'audit sécurité et son verdict.
 - `IMPACT.md` : l'impact client, la migration éventuelle et la communication prête à envoyer.
+- `DIAGNOSTIC.md` : la cause racine, la version déployée et la gravité d'un incident (mode `/incident`).
 
 Le travail passe d'un rôle à l'autre **par ces fichiers**, pas par des résumés : c'est ce qui fait foi.
 
@@ -87,6 +91,30 @@ Le travail passe d'un rôle à l'autre **par ces fichiers**, pas par des résum�
 - **Droits** : `permission.edit` (quels fichiers), `permission.bash` (quelles commandes), `permission.task` (qui peut appeler qui).
 - **Modèle** : ajoute `model: fournisseur/modèle` dans l'en-tête. Idée : un modèle plus fort pour l'architecte et le tech lead, un modèle économique pour le dev.
 - **Autre domaine que le code** : garde la structure (planifier / produire / relire / tester), change les consignes et les fichiers du dossier `equipe/`.
+
+## Maintenance en production
+
+### Versionning
+
+Chaque livraison validée se termine par un commit et un tag git semver (`vMAJEUR.MINEUR.PATCH`) posé par le dev sur demande du chef : correctif d'incident = patch, nouvelle fonctionnalité = minor, changement qui casse = major. Le rédacteur tient `CHANGELOG.md` à jour, une entrée par version, la plus récente en tête. Chaque diagnostic référence la version déployée pour relier l'incident à une livraison.
+
+### Monitoring
+
+Le kit fournit `monitoring/check.sh` : il vérifie les services `docker compose` du projet et les endpoints HTTP listés dans `ENDPOINTS`, écrit `prod/STATUS.json` et crée un rapport dans `prod/incidents/` à chaque défaillance. À lancer par cron ou un timer systemd toutes les 5 minutes :
+
+```bash
+*/5 * * * * cd /chemin/du/projet && ENDPOINTS="http://localhost:8080/health" ./monitoring/check.sh
+```
+
+Pour être alerté sans ouvrir OpenCode, mets Uptime Kuma (gratuit, un conteneur Docker) devant tes endpoints : le monitoring prévient, l'équipe traite.
+
+### Mode incident
+
+```
+/incident Les paiements échouent depuis 14h, les logs montrent des 502
+```
+
+Le chef passe en mode incident : `diagnostic` établit les faits (`equipe/DIAGNOSTIC.md`, gravité `URGENT` / `CORRECTIF` / `AMÉLIORATION`), puis le chef déroule la correction avec la même chaîne que pour une livraison (dev → tech lead → sécurité → client → testeur). Le correctif se termine par un tag `patch` et une entrée dans `CHANGELOG.md`. Une `AMÉLIORATION` ne déclenche pas de correction : le chef demande à l'utilisateur.
 
 ## Modèles par agent (config RTX 3090 : 24 Go VRAM + 32 Go RAM)
 
