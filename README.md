@@ -2,17 +2,17 @@
 
 Un chef d'équipe et quatre rôles. Un rôle = un fichier Markdown : sa consigne (le texte), ses droits (`permission`) et, si tu veux, son modèle.
 
-| Rôle | Fichier | Peut écrire | Verdict |
-|---|---|---|---|
-| Chef d'équipe (agent principal) | `.opencode/agents/chef.md` | rien : il fait circuler le travail | — |
-| Analyste | `.opencode/agents/analyste.md` | `equipe/BESOIN.md` | PRÊT / ATTENTE |
-| Architecte | `.opencode/agents/architecte.md` | `equipe/PLAN.md` | — |
-| Développeur | `.opencode/agents/dev.md` | tout le code, sauf `equipe/` | — |
-| Tech lead | `.opencode/agents/tech-lead.md` | `equipe/REVUE.md` | VALIDÉ / À REFAIRE |
-| Sécurité | `.opencode/agents/securite.md` | `equipe/SECURITE.md` | SÛR / RISQUE |
-| Client | `.opencode/agents/client.md` | `equipe/IMPACT.md` | MAJEUR / MINEUR / AUCUN |
-| Testeur | `.opencode/agents/testeur.md` | `equipe/TESTS.md` | VALIDÉ / RECALÉ |
-| Rédacteur | `.opencode/agents/redacteur.md` | `README.md` | — |
+| Rôle | Fichier | Peut écrire | Verdict | Modèle |
+|---|---|---|---|---|
+| Chef d'équipe (agent principal) | `.opencode/agents/chef.md` | rien : il fait circuler le travail | — | `ollama/qwen4` |
+| Analyste | `.opencode/agents/analyste.md` | `equipe/BESOIN.md` | PRÊT / ATTENTE | `ollama/qwen4` |
+| Architecte | `.opencode/agents/architecte.md` | `equipe/PLAN.md` | — | `ollama/qwen4` |
+| Développeur | `.opencode/agents/dev.md` | tout le code, sauf `equipe/` | — | `ollama/qwen4` |
+| Tech lead | `.opencode/agents/tech-lead.md` | `equipe/REVUE.md` | VALIDÉ / À REFAIRE | `ollama/qwen4` |
+| Sécurité | `.opencode/agents/securite.md` | `equipe/SECURITE.md` | SÛR / RISQUE | `ollama/qwen4` |
+| Client | `.opencode/agents/client.md` | `equipe/IMPACT.md` | MAJEUR / MINEUR / AUCUN | `ollama/qwen4` |
+| Testeur | `.opencode/agents/testeur.md` | `equipe/TESTS.md` | VALIDÉ / RECALÉ | `ollama/qwen4` |
+| Rédacteur | `.opencode/agents/redacteur.md` | `README.md` | — | `ollama/qwen4` |
 
 Règle d'or : **un seul membre a le droit de modifier le code, le dev.** Les autres regardent, critiquent et écrivent leur avis dans `equipe/`.
 
