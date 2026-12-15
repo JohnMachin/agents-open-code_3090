@@ -5,10 +5,14 @@ Un chef d'équipe et quatre rôles. Un rôle = un fichier Markdown : sa consigne
 | Rôle | Fichier | Peut écrire | Verdict |
 |---|---|---|---|
 | Chef d'équipe (agent principal) | `.opencode/agents/chef.md` | rien : il fait circuler le travail | — |
+| Analyste | `.opencode/agents/analyste.md` | `equipe/BESOIN.md` | PRÊT / ATTENTE |
 | Architecte | `.opencode/agents/architecte.md` | `equipe/PLAN.md` | — |
 | Développeur | `.opencode/agents/dev.md` | tout le code, sauf `equipe/` | — |
 | Tech lead | `.opencode/agents/tech-lead.md` | `equipe/REVUE.md` | VALIDÉ / À REFAIRE |
+| Sécurité | `.opencode/agents/securite.md` | `equipe/SECURITE.md` | SÛR / RISQUE |
+| Client | `.opencode/agents/client.md` | `equipe/IMPACT.md` | MAJEUR / MINEUR / AUCUN |
 | Testeur | `.opencode/agents/testeur.md` | `equipe/TESTS.md` | VALIDÉ / RECALÉ |
+| Rédacteur | `.opencode/agents/redacteur.md` | `README.md` | — |
 
 Règle d'or : **un seul membre a le droit de modifier le code, le dev.** Les autres regardent, critiquent et écrivent leur avis dans `equipe/`.
 
@@ -41,7 +45,7 @@ flowchart TD
     TL -->|"VERDICT : À REFAIRE"| D
     TL -->|"VALIDÉ"| S
     S -->|"VERDICT : RISQUE"| D
-    S -->|"SÛR"| T
+    S -->|"SÛR"| CL
     T -->|"VERDICT : RECALÉ"| D
     T -->|"VALIDÉ"| R
     CL -->|"IMPACT anticipé"| T
@@ -66,12 +70,15 @@ L'analyste peut faire revenir la main à l'utilisateur (`ATTENTE : QUESTIONS`, 2
 ```
 ou choisis l'agent `chef` avec `/agents` et décris ton besoin.
 
-Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → testeur → client → rédacteur. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE` ou un `RECALÉ` renvoie au dev, 3 allers-retours maximum : au-delà, c'est à toi de trancher.
+Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → client → testeur → rédacteur. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE` ou un `RECALÉ` renvoie au dev, 3 allers-retours maximum : au-delà, c'est à toi de trancher.
 
 ## Ce qui est écrit dans `equipe/`
+- `BESOIN.md` : le besoin clarifié et les questions de l'analyste.
 - `PLAN.md` : le plan en étapes (architecte).
 - `REVUE.md` : la relecture et le verdict du tech lead.
 - `TESTS.md` : les essais du testeur et ce qu'il reste à vérifier par un humain.
+- `SECURITE.md` : l'audit sécurité et son verdict.
+- `IMPACT.md` : l'impact client, la migration éventuelle et la communication prête à envoyer.
 
 Le travail passe d'un rôle à l'autre **par ces fichiers**, pas par des résumés : c'est ce qui fait foi.
 
@@ -113,4 +120,4 @@ Prérequis :
 3. Limiter le contexte à 32k-128k : le KV cache du contexte 1M dépasse la RAM disponible.
 4. Aucune configuration supplémentaire n'est nécessaire : Ollama est un fournisseur natif d'OpenCode avec découverte automatique des modèles locaux.
 
-Variante plein VRAM (24 Go, sans offload RAM) : voir la branche `modeles-qwen4-scenario2`, qui garde `qwen3:8b` pour le chef et le testeur.
+Variante plein VRAM (24 Go, sans offload RAM) : voir la branche `modeles-qwen4-scenario2`, qui garde `qwen3.5:4b` pour le chef et le testeur.
