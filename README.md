@@ -2,17 +2,17 @@
 
 Un chef d'équipe et quatre rôles. Un rôle = un fichier Markdown : sa consigne (le texte), ses droits (`permission`) et, si tu veux, son modèle.
 
-| Rôle | Fichier | Peut écrire | Verdict |
-|---|---|---|---|
-| Chef d'équipe (agent principal) | `.opencode/agents/chef.md` | rien : il fait circuler le travail | — |
-| Analyste | `.opencode/agents/analyste.md` | `equipe/BESOIN.md` | PRÊT / ATTENTE |
-| Architecte | `.opencode/agents/architecte.md` | `equipe/PLAN.md` | — |
-| Développeur | `.opencode/agents/dev.md` | tout le code, sauf `equipe/` | — |
-| Tech lead | `.opencode/agents/tech-lead.md` | `equipe/REVUE.md` | VALIDÉ / À REFAIRE |
-| Sécurité | `.opencode/agents/securite.md` | `equipe/SECURITE.md` | SÛR / RISQUE |
-| Client | `.opencode/agents/client.md` | `equipe/IMPACT.md` | MAJEUR / MINEUR / AUCUN |
-| Testeur | `.opencode/agents/testeur.md` | `equipe/TESTS.md` | VALIDÉ / RECALÉ |
-| Rédacteur | `.opencode/agents/redacteur.md` | `README.md` | — |
+| Rôle | Fichier | Peut écrire | Verdict | Modèle |
+|---|---|---|---|---|
+| Chef d'équipe (agent principal) | `.opencode/agents/chef.md` | rien : il fait circuler le travail | — | `ollama/qwen4` |
+| Analyste | `.opencode/agents/analyste.md` | `equipe/BESOIN.md` | PRÊT / ATTENTE | `ollama/qwen4` |
+| Architecte | `.opencode/agents/architecte.md` | `equipe/PLAN.md` | — | `ollama/qwen4` |
+| Développeur | `.opencode/agents/dev.md` | tout le code, sauf `equipe/` | — | `ollama/qwen4` |
+| Tech lead | `.opencode/agents/tech-lead.md` | `equipe/REVUE.md` | VALIDÉ / À REFAIRE | `ollama/qwen4` |
+| Sécurité | `.opencode/agents/securite.md` | `equipe/SECURITE.md` | SÛR / RISQUE | `ollama/qwen4` |
+| Client | `.opencode/agents/client.md` | `equipe/IMPACT.md` | MAJEUR / MINEUR / AUCUN | `ollama/qwen4` |
+| Testeur | `.opencode/agents/testeur.md` | `equipe/TESTS.md` | VALIDÉ / RECALÉ | `ollama/qwen4` |
+| Rédacteur | `.opencode/agents/redacteur.md` | `README.md` | — | `ollama/qwen4` |
 
 Règle d'or : **un seul membre a le droit de modifier le code, le dev.** Les autres regardent, critiquent et écrivent leur avis dans `equipe/`.
 
@@ -66,11 +66,11 @@ L'analyste peut faire revenir la main à l'utilisateur (`ATTENTE : QUESTIONS`, 2
 
 ## Utiliser
 ```
-/equipe Une app qui regarde ce qu'il y a dans mon frigo (photo) et propose 3 recettes de moins de 30 minutes
+/equipe Un micro-service d'export PDF : reçoit du JSON, rend un rapport A4 paginé, avec tests automatisés
 ```
 ou choisis l'agent `chef` avec `/agents` et décris ton besoin.
 
-Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → client → testeur → rédacteur. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE` ou un `RECALÉ` renvoie au dev, 3 allers-retours maximum : au-delà, c'est à toi de trancher.
+Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → client → testeur → rédacteur, tous sur `ollama/qwen4`. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE`, un `RISQUE` ou un `RECALÉ` renvoie au dev : 3 allers-retours maximum tous motifs confondus, au-delà c'est à toi de trancher. Un `IMPACT : MAJEUR` arrête le chef : il te présente l'impact et la communication proposée, et c'est à toi de décider de continuer. Quand tout est validé, le rédacteur écrit le `README.md` du projet et la communication client est prête à envoyer depuis `equipe/IMPACT.md`.
 
 ## Ce qui est écrit dans `equipe/`
 - `BESOIN.md` : le besoin clarifié et les questions de l'analyste.
