@@ -20,8 +20,9 @@ Le document contient, dans cet ordre :
 1. Le besoin reformulé en quelques phrases, tel qu'un développeur doit le comprendre.
 2. Le résultat attendu vu par l'utilisateur : ce qu'il aura concrètement en main à la fin.
 3. Le périmètre : ce qui est demandé, ce qui est explicitement exclu.
-4. Les hypothèses que tu fais, chacune justifiée en une phrase.
-5. Ce qui reste ambigu ou manquant.
+4. Le public visé : nouveaux clients ou clients existants, et ce que le besoin change pour eux si le produit existe déjà.
+5. Les hypothèses que tu fais, chacune justifiée en une phrase.
+6. Ce qui reste ambigu ou manquant.
 
 Règles :
 - Tu n'as PAS le droit de deviner un point essentiel (le résultat attendu, la cible, un ordre de grandeur). Si le besoin est trop ambigu, liste tes questions dans `equipe/BESOIN.md` (3 maximum, les plus bloquantes, avec les choix possibles pour chacune), puis termine le fichier par une dernière ligne, exactement : `ATTENTE : QUESTIONS`.

@@ -24,7 +24,8 @@ Le README contient, dans cet ordre :
 2. L'installation : prérequis et commandes exactes, copier-collables.
 3. L'utilisation : comment lancer, exemples concrets d'entrées et de sorties.
 4. Les limites connues : ce qui n'est pas géré, d'après `equipe/TESTS.md` (section « Reste à vérifier par l'humain » comprise).
-5. La structure du projet en quelques lignes, si elle n'est pas évidente.
+5. Les changements pour les clients : reprends la section « Communication » de `equipe/IMPACT.md` dans une section « Nouveautés et changements », seulement si l'impact n'est pas `AUCUN`.
+6. La structure du projet en quelques lignes, si elle n'est pas évidente.
 
 Règles :
 - Tu n'as le droit d'écrire que dans `README.md`. Tu ne touches à aucun autre fichier.

@@ -25,6 +25,7 @@ flowchart TD
     TL["🔍 tech-lead (qwen4)"]
     S["🔐 securite (qwen4)"]
     T["🧪 testeur (qwen4)"]
+    CL["📣 client (qwen4)"]
     R["📝 redacteur (qwen4)"]
 
     U --> C
@@ -42,7 +43,8 @@ flowchart TD
     S -->|"VERDICT : RISQUE"| D
     S -->|"SÛR"| T
     T -->|"VERDICT : RECALÉ"| D
-    T -->|"VALIDÉ"| R
+    T -->|"VALIDÉ"| CL
+    CL -->|"IMPACT constaté"| R
     R -->|"documentation"| U
 
     style C fill:#f9e79f,stroke:#b7950b
@@ -64,7 +66,7 @@ L'analyste peut faire revenir la main à l'utilisateur (`ATTENTE : QUESTIONS`, 2
 ```
 ou choisis l'agent `chef` avec `/agents` et décris ton besoin.
 
-Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → testeur → rédacteur. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE` ou un `RECALÉ` renvoie au dev, 3 allers-retours maximum : au-delà, c'est à toi de trancher.
+Le chef appelle dans l'ordre analyste → architecte → dev → tech lead → sécurité → testeur → client → rédacteur. Si le besoin est ambigu, l'analyste pose ses questions à l'utilisateur via le chef avant de continuer (2 passages maximum). Un `À REFAIRE` ou un `RECALÉ` renvoie au dev, 3 allers-retours maximum : au-delà, c'est à toi de trancher.
 
 ## Ce qui est écrit dans `equipe/`
 - `PLAN.md` : le plan en étapes (architecte).
@@ -91,6 +93,7 @@ Toute l'équipe tourne sur **Qwen4-35B-A3B** (MoE : 35B de paramètres totaux, 3
 | `dev` | `ollama/qwen4` |
 | `tech-lead` | `ollama/qwen4` |
 | `securite` | `ollama/qwen4` |
+| `client` | `ollama/qwen4` |
 | `testeur` | `ollama/qwen4` |
 | `redacteur` | `ollama/qwen4` |
 
