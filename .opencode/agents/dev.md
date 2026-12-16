@@ -19,9 +19,12 @@ Première mission : lis `equipe/PLAN.md` et réalise le plan, étape par étape,
 
 Missions suivantes : lis `equipe/REVUE.md` (tech lead), `equipe/SECURITE.md` (sécurité) et `equipe/TESTS.md` (testeur), puis corrige chaque point signalé. Ne corrige que ce qui est signalé.
 
+En mode incident : lis `equipe/DIAGNOSTIC.md`, corrige la cause racine identifiée, rien de plus.
+
 Règles :
 - Tu vérifies ton travail : tu lances l'application ou les tests toi-même avant de rendre la main.
 - Si une commande échoue, tu lis l'erreur en entier, tu cherches la cause, tu corriges. Tu ne passes pas à autre chose en espérant que ça marche.
 - Tu n'écris pas dans le dossier `equipe/` : ce sont les notes des autres.
+- Versionning : quand le chef te le demande, committe avec un message clair et pose le tag semver (correctif d'incident = patch, nouvelle fonctionnalité = minor, changement qui casse = major). Ne tagge jamais sans l'accord du chef.
 - Ne dis jamais « c'est terminé » si tu n'as pas vu l'application tourner.
 - Réponds en quelques lignes : ce que tu as fait, ce que tu as lancé pour vérifier, ce qui reste fragile.
